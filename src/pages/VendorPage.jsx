@@ -1,31 +1,33 @@
 import { Link, useParams, useSearchParams } from "react-router";
+import { useVendor } from "../hooks/useVendor.js";
+import { useAuth } from "../hooks/useAuth.js";
 import MenuList from "../components/MenuList.jsx";
 import SearchBox from "../components/SearchBox.jsx";
 import Loading from "../components/Loading.jsx";
 import ErrorMessage from "../components/ErrorMessage.jsx";
-import { useVendors } from "../hooks/useVendors.js";
-import { useAuth } from "../hooks/useAuth.js";
 
 export default function VendorPage() {
-  const { id } = useParams(); // the :id part of /vendor/:id
-  const { vendors, loading, error, reload } = useVendors();
+  const { id } = useParams();
   const { user } = useAuth();
 
-  // The search text lives in the URL (?q=...), not in useState.
-  // Hooks kena stay above the early returns below.
   const [searchParams, setSearchParams] = useSearchParams();
-  const query = searchParams.get("q") ?? ""; // tengok kat url ?q=___
+  const query = searchParams.get("q") ?? "";
+
+  // Firestore array-contains takes ONE lower-case word, so use the first word typed
+  const word = query.trim().toLowerCase().split(/\s+/)[0];
+
+  const { vendor, menu, loading, error } = useVendor(id, word);
 
   function setQuery(value) {
-    // empty box -> remove ?q= completely. replace avoids one history entry per keystroke
     setSearchParams(value ? { q: value } : {}, { replace: true });
   }
 
   if (loading) return <Loading />;
-  if (error) return <ErrorMessage message={error} onRetry={reload} />;
-
-  const vendor = vendors.find((v) => v.id === id);
-
+  if (error) {
+    return (
+      <ErrorMessage message={error} onRetry={() => window.location.reload()} />
+    );
+  }
   if (!vendor) {
     return (
       <div className="card">
@@ -38,24 +40,25 @@ export default function VendorPage() {
     );
   }
 
-  // Derived list: recalculated every render, never stored in state
-  const visibleItems = vendor.menu.filter((item) =>
-    item.name.toLowerCase().includes(query.trim().toLowerCase()),
-  );
+  // Each cart line must know its vendor, so orders can be split per vendor.
+  // The menu is already filtered by Firestore, so there is no .filter() here.
+  const items = menu.map((item) => ({ ...item, vendorName: vendor.name }));
 
   return (
     <section>
       <Link to="/" className="back-link">
         ← All vendors
       </Link>
-      <h2 className="section-title">Menu: {vendor.name}</h2>
-      {/* key resets the search box state when switching between logged-in user and guest */}
+      <h2 className="section-title">{vendor.name}</h2>
+      <p className="muted">
+        {vendor.location} · {vendor.openHours}
+      </p>
       <SearchBox key={user?.uid ?? "guest"} query={query} onChange={setQuery} />
-      <p className="muted">{visibleItems.length} item(s) found</p>
-      {visibleItems.length === 0 ? (
+      <p className="muted">{items.length} item(s) found</p>
+      {items.length === 0 ? (
         <p className="muted">No items match "{query}".</p>
       ) : (
-        <MenuList items={visibleItems} />
+        <MenuList items={items} />
       )}
     </section>
   );

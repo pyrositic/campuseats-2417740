@@ -6,144 +6,23 @@
     "openHours": "7:00 am - 10:00 pm",
     "isOpen": true,
     "menu": [
-      {
-        "id": "2417740-m1",
-        "name": "Roti Canai",
-        "description": "Fried flatbread with curry sauce",
-        "price": 1.5,
-        "category": "Bread",
-        "popular": true,
-        "available": true
-      },
-      {
-        "id": "2417740-m2",
-        "name": "Teh Tarik",
-        "description": "Hot milk tea with sugar",
-        "price": 2.0,
-        "category": "Beverage",
-        "popular": true,
-        "available": true
-      },
-      {
-        "id": "2417740-m3",
-        "name": "Mee Goreng Mamak",
-        "description": "Stir-fried noodles with vegetables and meat",
-        "price": 2.5,
-        "category": "Noodles",
-        "popular": false,
-        "available": true
-      },
-      {
-        "id": "2417740-m4",
-        "name": "Cheese Naan",
-        "description": "Grilled flatbread with cheese and herbs",
-        "price": 2.0,
-        "category": "Bread",
-        "popular": true,
-        "available": true
-      },
-      {
-        "id": "2417740-m5",
-        "name": "Kopi O",
-        "description": "Hot coffee",
-        "price": 3.0,
-        "category": "Beverage",
-        "popular": false,
-        "available": true
-      },
-      {
-        "id": "2417740-m6",
-        "name": "Rojak Mee",
-        "description": "Mixed noodle with peanuts sauce",
-        "price": 2.5,
-        "category": "Noodles",
-        "popular": false,
-        "available": true
-      },
-      {
-        "id": "2417740-m7",
-        "name": "Nasi Goreng Kampung",
-        "description": "Stir-fried rice with kangkung and anchovies",
-        "price": 2.5,
-        "category": "Rice",
-        "popular": true,
-        "available": true
-      },
-      {
-        "id": "2417740-m8",
-        "name": "Cendol",
-        "description": "Iced dessert with coconut milk, palm sugar, and green rice flour jelly",
-        "price": 2.0,
-        "category": "Dessert",
-        "popular": true,
-        "available": true
-      },
-      {
-        "id": "2417740-m9",
-        "name": "Nasi Lemak",
-        "description": "Coconut milk rice with sambal, anchovies, peanuts, and boiled egg",
-        "price": 3.0,
-        "category": "Rice",
-        "popular": false,
-        "available": true
-      },
-      {
-        "id": "2417740-m10",
-        "name": "ABC (Ais Batu Campur)",
-        "description": "Shaved ice with sweet corn, red beans, grass jelly, and syrup",
-        "price": 2.0,
-        "category": "Dessert",
-        "popular": false,
-        "available": true
-      },
-      {
-        "id": "2417740-m11",
-        "name": "Maggi Goreng",
-        "description": "Stir-fried instant noodles with egg and vegetables",
-        "price": 2.5,
-        "category": "Noodles",
-        "popular": false,
-        "available": true
-      },
-      {
-        "id": "2417740-m12",
-        "name": "Roti Telur",
-        "description": "Fried flatbread with egg inside, served with curry sauce",
-        "price": 2.0,
-        "category": "Bread",
-        "popular": false,
-        "available": true
-      },
-      {
-        "id": "2417740-m13",
-        "name": "Milo Ais",
-        "description": "Iced chocolate malt drink",
-        "price": 2.5,
-        "category": "Beverage",
-        "popular": false,
-        "available": true
-      },
-      {
-        "id": "2417740-m14",
-        "name": "Nasi Ayam Goreng",
-        "description": "Steamed rice with fried chicken, cucumber, and chili sauce",
-        "price": 4.0,
-        "category": "Rice",
-        "popular": false,
-        "available": true
-      },
-      {
-        "id": "2417740-m15",
-        "name": "Telur Mata",
-        "description": "Sunny-side-up fried egg, a side dish for any meal",
-        "price": 1.0,
-        "category": "Side Dish",
-        "popular": false,
-        "available": true
-      }
+      { "id": "2417740-m1", "name": "Roti Canai", "description": "Fried flatbread with curry sauce", "price": 1.5, "category": "Bread", "popular": true, "available": true, "keywords": ["roti", "canai", "bread", "curry"] },
+      { "id": "2417740-m2", "name": "Teh Tarik", "description": "Hot milk tea with sugar", "price": 2.0, "category": "Beverage", "popular": true, "available": true, "keywords": ["teh", "tarik", "tea", "milk", "beverage"] },
+      { "id": "2417740-m3", "name": "Mee Goreng Mamak", "description": "Stir-fried noodles with vegetables and meat", "price": 2.5, "category": "Noodles", "popular": false, "available": true, "keywords": ["mee", "goreng", "mamak", "noodles", "fried"] },
+      { "id": "2417740-m4", "name": "Cheese Naan", "description": "Grilled flatbread with cheese and herbs", "price": 2.0, "category": "Bread", "popular": true, "available": false, "keywords": ["cheese", "naan", "bread"] },
+      { "id": "2417740-m5", "name": "Kopi O", "description": "Hot coffee", "price": 3.0, "category": "Beverage", "popular": false, "available": true, "keywords": ["kopi", "coffee", "beverage"] },
+      { "id": "2417740-m6", "name": "Rojak Mee", "description": "Mixed noodle with peanut sauce", "price": 2.5, "category": "Noodles", "popular": false, "available": false, "keywords": ["rojak", "mee", "noodles", "peanut"] },
+      { "id": "2417740-m7", "name": "Nasi Goreng Kampung", "description": "Stir-fried rice with kangkung and anchovies", "price": 2.5, "category": "Rice", "popular": true, "available": true, "keywords": ["nasi", "goreng", "kampung", "rice", "fried"] },
+      { "id": "2417740-m8", "name": "Cendol", "description": "Iced dessert with coconut milk, palm sugar, and green rice flour jelly", "price": 2.0, "category": "Dessert", "popular": true, "available": true, "keywords": ["cendol", "dessert", "coconut", "iced"] },
+      { "id": "2417740-m9", "name": "Nasi Lemak", "description": "Coconut milk rice with sambal, anchovies, peanuts, and boiled egg", "price": 3.0, "category": "Rice", "popular": false, "available": true, "keywords": ["nasi", "lemak", "rice", "sambal", "egg"] },
+      { "id": "2417740-m10", "name": "ABC (Ais Batu Campur)", "description": "Shaved ice with sweet corn, red beans, grass jelly, and syrup", "price": 2.0, "category": "Dessert", "popular": false, "available": false, "keywords": ["abc", "ais", "batu", "campur", "dessert", "ice"] },
+      { "id": "2417740-m11", "name": "Maggi Goreng", "description": "Stir-fried instant noodles with egg and vegetables", "price": 2.5, "category": "Noodles", "popular": false, "available": true, "keywords": ["maggi", "goreng", "noodles", "fried"] },
+      { "id": "2417740-m12", "name": "Roti Telur", "description": "Fried flatbread with egg inside, served with curry sauce", "price": 2.0, "category": "Bread", "popular": false, "available": true, "keywords": ["roti", "telur", "egg", "bread", "curry"] },
+      { "id": "2417740-m13", "name": "Milo Ais", "description": "Iced chocolate malt drink", "price": 2.5, "category": "Beverage", "popular": false, "available": true, "keywords": ["milo", "ais", "iced", "chocolate", "beverage"] },
+      { "id": "2417740-m14", "name": "Nasi Ayam Goreng", "description": "Steamed rice with fried chicken, cucumber, and chili sauce", "price": 4.0, "category": "Rice", "popular": false, "available": true, "keywords": ["nasi", "ayam", "goreng", "rice", "chicken", "fried"] },
+      { "id": "2417740-m15", "name": "Telur Mata", "description": "Sunny-side-up fried egg, a side dish for any meal", "price": 1.0, "category": "Side Dish", "popular": false, "available": true, "keywords": ["telur", "mata", "egg", "side"] }
     ]
   },
-
   {
     "id": "2414362-Ruang-Cafe",
     "name": "Ruang Café",
@@ -151,169 +30,35 @@
     "openHours": "8:00 am - 10:00 pm",
     "isOpen": true,
     "menu": [
-      {
-        "id": "2414362-m1",
-        "name": "Iced Matcha Latte",
-        "description": "Smooth Japanese matcha with creamy milk.",
-        "price": 8.0,
-        "category": "Drinks",
-        "available": true
-      },
-      {
-        "id": "2414362-m2",
-        "name": "Strawberry Matcha",
-        "description": "Sweet strawberry layered with earthy matcha.",
-        "price": 10.5,
-        "category": "Drinks",
-        "available": true
-      },
-      {
-        "id": "2414362-m3",
-        "name": "Iced Spanish Latte",
-        "description": "Espresso with silky, sweetened milk.",
-        "price": 8.0,
-        "category": "Drinks",
-        "available": true
-      },
-      {
-        "id": "2414362-m4",
-        "name": "Cloud Chocolate",
-        "description": "Rich chocolate blended with creamy milk",
-        "price": 7.0,
-        "category": "Drinks",
-        "available": true
-      },
-      {
-        "id": "2414362-m5",
-        "name": "Peach Iced Tea",
-        "description": "Light, fruity and refreshing.",
-        "price": 4.0,
-        "category": "Drinks",
-        "available": true
-      },
-      {
-        "id": "2414362-m6",
-        "name": "Teriyaki Chicken Bowl",
-        "description": "Grilled chicken, rice and savoury teriyaki sauce.",
-        "price": 10.5,
-        "category": "Cafe Mains",
-        "available": true
-      },
-      {
-        "id": "2414362-m7",
-        "name": "Crispy Chicken Burger",
-        "description": "Crispy chicken patty served on a toasted bun with lettuce and tomato.",
-        "price": 10.0,
-        "category": "Cafe Mains",
-        "available": true
-      },
-      {
-        "id": "2414362-m8",
-        "name": "Chicken Aglio Olio",
-        "description": "A traditional Italian dish with garlic, olive oil and chicken.",
-        "price": 11.0,
-        "category": "Cafe Mains",
-        "available": false
-      },
-      {
-        "id": "2414362-m9",
-        "name": "Creamy Chicken Pasta",
-        "description": "Creamy sauce, tender chicken and herbs.",
-        "price": 12.0,
-        "category": "Cafe Mains",
-        "available": false
-      },
-      {
-        "id": "2414362-m10",
-        "name": "Butter Croissant",
-        "description": "Flaky, buttery and freshly baked style.",
-        "price": 4.5,
-        "category": "Sweet Treats",
-        "available": true
-      },
-      {
-        "id": "2414362-m11",
-        "name": "Matcha Cookies",
-        "description": "Buttery cookies with a gentle matcha flavour.",
-        "price": 5.0,
-        "category": "Sweet Treats",
-        "available": true
-      },
-      {
-        "id": "2414362-m12",
-        "name": "Basque Cheesecake",
-        "description": "Creamy cheesecake with a caramelised top.",
-        "price": 6.0,
-        "category": "Sweet Treats",
-        "available": true
-      },
-      {
-        "id": "2414362-m13",
-        "name": "Matchamisu",
-        "description": "Creamy layered dessert with a matcha finish.",
-        "price": 10.0,
-        "category": "Sweet Treats",
-        "available": true
-      }
+      { "id": "2414362-m1", "name": "Iced Matcha Latte", "description": "Smooth Japanese matcha with creamy milk.", "price": 8.0, "category": "Drinks", "available": true, "keywords": ["iced", "matcha", "latte", "drinks"] },
+      { "id": "2414362-m2", "name": "Strawberry Matcha", "description": "Sweet strawberry layered with earthy matcha.", "price": 10.5, "category": "Drinks", "available": true, "keywords": ["strawberry", "matcha", "drinks"] },
+      { "id": "2414362-m3", "name": "Iced Spanish Latte", "description": "Espresso with silky, sweetened milk.", "price": 8.0, "category": "Drinks", "available": true, "keywords": ["iced", "spanish", "latte", "espresso", "coffee", "drinks"] },
+      { "id": "2414362-m4", "name": "Cloud Chocolate", "description": "Rich chocolate blended with creamy milk", "price": 7.0, "category": "Drinks", "available": true, "keywords": ["cloud", "chocolate", "drinks"] },
+      { "id": "2414362-m5", "name": "Peach Iced Tea", "description": "Light, fruity and refreshing.", "price": 4.0, "category": "Drinks", "available": true, "keywords": ["peach", "iced", "tea", "drinks"] },
+      { "id": "2414362-m6", "name": "Teriyaki Chicken Bowl", "description": "Grilled chicken, rice and savoury teriyaki sauce.", "price": 10.5, "category": "Cafe Mains", "available": true, "keywords": ["teriyaki", "chicken", "bowl", "rice"] },
+      { "id": "2414362-m7", "name": "Crispy Chicken Burger", "description": "Crispy chicken patty served on a toasted bun with lettuce and tomato.", "price": 10.0, "category": "Cafe Mains", "available": true, "keywords": ["crispy", "chicken", "burger"] },
+      { "id": "2414362-m8", "name": "Chicken Aglio Olio", "description": "A traditional Italian dish with garlic, olive oil and chicken.", "price": 11.0, "category": "Cafe Mains", "available": false, "keywords": ["chicken", "aglio", "olio", "pasta"] },
+      { "id": "2414362-m9", "name": "Creamy Chicken Pasta", "description": "Creamy sauce, tender chicken and herbs.", "price": 12.0, "category": "Cafe Mains", "available": false, "keywords": ["creamy", "chicken", "pasta"] },
+      { "id": "2414362-m10", "name": "Butter Croissant", "description": "Flaky, buttery and freshly baked style.", "price": 4.5, "category": "Sweet Treats", "available": true, "keywords": ["butter", "croissant", "pastry"] },
+      { "id": "2414362-m11", "name": "Matcha Cookies", "description": "Buttery cookies with a gentle matcha flavour.", "price": 5.0, "category": "Sweet Treats", "available": true, "keywords": ["matcha", "cookies", "cookie"] },
+      { "id": "2414362-m12", "name": "Basque Cheesecake", "description": "Creamy cheesecake with a caramelised top.", "price": 6.0, "category": "Sweet Treats", "available": true, "keywords": ["basque", "cheesecake", "cheese", "cake"] },
+      { "id": "2414362-m13", "name": "Matchamisu", "description": "Creamy layered dessert with a matcha finish.", "price": 10.0, "category": "Sweet Treats", "available": true, "keywords": ["matchamisu", "matcha", "dessert"] }
     ]
   },
-
-  {
+    {
     "id": "2320619-roticanai-ahmad",
     "name": "Roti canai Ahmad",
     "location": "Mahallah Ali, Block D",
     "openHours": "7:00 AM - 10:00 PM",
     "isOpen": true,
     "menu": [
-      {
-        "id": "2320619-m1",
-        "name": "Roti Kosong",
-        "price": 1.2,
-        "category": "Roti Canai",
-        "popular": true
-      },
-      {
-        "id": "2320619-m2",
-        "name": "Roti Telur",
-        "price": 1.5,
-        "category": "Roti Canai",
-        "popular": true
-      },
-      {
-        "id": "2320619-m3",
-        "name": "Roti Bawang",
-        "price": 1.8,
-        "category": "Roti Canai",
-        "popular": false
-      },
-      {
-        "id": "2320619-m4",
-        "name": "Roti Planta",
-        "price": 2.0,
-        "category": "Roti Canai",
-        "popular": false
-      },
-      {
-        "id": "2320619-m5",
-        "name": "Naan Cheese",
-        "price": 2.5,
-        "category": "Naan Tandoori",
-        "popular": true
-      },
-      {
-        "id": "2320619-m6",
-        "name": "Naan Garlic",
-        "price": 2.0,
-        "category": "Naan Tandoori",
-        "popular": false
-      },
-      {
-        "id": "2320619-m7",
-        "name": "Naan Butter",
-        "price": 1.8,
-        "category": "Naan Tandoori",
-        "popular": false
-      }
+      { "id": "2320619-m1", "name": "Roti Kosong", "description": "Plain fried flatbread", "price": 1.2, "category": "Roti Canai", "popular": true, "available": true, "keywords": ["roti", "kosong", "canai", "plain"] },
+      { "id": "2320619-m2", "name": "Roti Telur", "description": "Fried flatbread with egg", "price": 1.5, "category": "Roti Canai", "popular": true, "available": true, "keywords": ["roti", "telur", "canai", "egg"] },
+      { "id": "2320619-m3", "name": "Roti Bawang", "description": "Fried flatbread with onion", "price": 1.8, "category": "Roti Canai", "popular": false, "available": true, "keywords": ["roti", "bawang", "canai", "onion"] },
+      { "id": "2320619-m4", "name": "Roti Planta", "description": "Fried flatbread with margarine", "price": 2.0, "category": "Roti Canai", "popular": false, "available": true, "keywords": ["roti", "planta", "canai", "margarine"] },
+      { "id": "2320619-m5", "name": "Naan Cheese", "description": "Tandoori flatbread with cheese", "price": 2.5, "category": "Naan Tandoori", "popular": true, "available": true, "keywords": ["naan", "cheese", "tandoori"] },
+      { "id": "2320619-m6", "name": "Naan Garlic", "description": "Tandoori flatbread with garlic", "price": 2.0, "category": "Naan Tandoori", "popular": false, "available": true, "keywords": ["naan", "garlic", "tandoori"] },
+      { "id": "2320619-m7", "name": "Naan Butter", "description": "Tandoori flatbread with butter", "price": 1.8, "category": "Naan Tandoori", "popular": false, "available": true, "keywords": ["naan", "butter", "tandoori"] }
     ]
   }
 ]

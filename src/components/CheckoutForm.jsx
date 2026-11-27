@@ -30,17 +30,17 @@ function validate(values) {
 }
 //have error here bcs: temporary (object), collect validation result, used only by validate, no re render
 
-
-function CheckoutForm({ onPlaceOrder }) { //component can give CheckoutFOrm a function
+function CheckoutForm({ defaultName = "", onPlaceOrder }) {
+  //component can give CheckoutForm a function and optional defaultName
   const [values, setValues] = useState({
-    name: "",
+    name: defaultName,
     mahallah: "",
     pickupTime: "", //these are all objects inside the values state. sent to validate function
   }); //then we can see it as values.name etc
-  const [errors, setErrors] = useState({}); 
-// ada another error state here bcs: a state, remember validation result, re render, display the error
+  const [errors, setErrors] = useState({});
+  // ada another error state here bcs: a state, remember validation result, re render, display the error
 
-  // both these are funcction within checkout form.
+  // both these are function within checkout form.
   // One handler for every input: the input's name matches a key in values.
   function handleChange(event) {
     const { name, value } = event.target; //name is which input berubah and value is what it entered
@@ -52,11 +52,11 @@ function CheckoutForm({ onPlaceOrder }) { //component can give CheckoutFOrm a fu
     event.preventDefault(); // stop the page reloading
     const found = validate(values);
     setErrors(found); //cause component to rerender and allow it to appear on screen
-    if (Object.keys(found).length === 0) { //if ada error, dia akan kira []. if ada error +1, if none then 0
+    if (Object.keys(found).length === 0) {
+      //if ada error, dia akan kira []. if ada error +1, if none then 0
       onPlaceOrder(values);
     }
   }
-
 
   //part that actually appears on screen
   return (
@@ -67,7 +67,7 @@ function CheckoutForm({ onPlaceOrder }) { //component can give CheckoutFOrm a fu
       <input
         id="name"
         name="name"
-        value={values.name} 
+        value={values.name}
         onChange={handleChange}
       />
       {errors.name && <p className="field-error">{errors.name}</p>}

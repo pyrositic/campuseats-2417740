@@ -245,3 +245,65 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
   For the blank screen, the AI's first guess was .env.local problems, but
   the real cause was the missing function App wrapper. I found it by
   reading the console error instead of trusting the guess.
+
+## Week 6
+
+- Tool(s): Claude Sonnet 5.5 (Medium); Firebase Firestore docs
+- What I asked for:
+  - What a Firestore document, collection and subcollection are, and how
+    they compare to SQL tables, rows and columns.
+  - The service layer idea: page and hook are the frontend, and the service
+    and Firestore are the backend.
+  - Checking that my Firestore database was set up (location
+    asia-southeast1, test mode rules and their expiry date).
+  - Finishing TODO 1 in services/vendors.js (subscribeToMenu with the
+    menu subcollection and vendorId on each item).
+  - Adding the /seed page and its development-only route in App.jsx, and
+    seeding my vendors into Firestore.
+  - Replacing the fetch in useVendors.js with subscribeToVendors, and
+    finishing TODO 2 in the new useVendor.js (one cleanup that stops both
+    listeners).
+  - Updating VendorPage to use useVendor and keep vendorName on each item.
+  - Finishing TODO 3 in services/orders.js (where('studentUid', '==', uid)).
+  - Moving orders out of CartProvider (clearCart), finishing TODO 4 in
+    CartPage (placeOrders, clearCart, navigate), and the defaultName prop
+    in CheckoutForm.
+  - Rewriting OrdersPage to use a useMyOrders hook and the new Firestore
+    order shape, and finishing TODO 5 (changePickupTime and cancelOrder
+    with updateDoc and deleteDoc).
+  - B6 (matric digit 0): searching the menu with a lowercase keywords array
+    and where('keywords', 'array-contains', word).
+  - Checking my updated vendors.json after I added a third shop.
+  - Firebase console housekeeping: the project ID not matching, and
+    finding the Authentication page again after hiding it.
+- What I kept, changed or rejected, and why:
+  - Kept: the layering Page, Hook, Service, Firestore. Only the service
+    files import firebase/firestore, so the pages stay simple.
+  - Kept: the lab's onSnapshot pattern. I do not write setOrders anywhere,
+    because the listener updates the page when Firestore changes.
+  - Changed: VendorPage keeps my Week 3 to 5 extras (back link, SearchBox,
+    ?q= in the URL) and adds the lab's vendorName and the location line.
+  - Changed: for the personal feature, useVendor now has two effects, so
+    typing a word restarts only the menu listener and not the vendor one.
+  - Changed: Firestore array-contains accepts only one whole lowercase word,
+    so the page lowercases the text and uses the first word. Typing "na" no
+    longer finds Nasi, which matches the lab's rule.
+  - Changed: I use my own Loading.jsx and ErrorMessage.jsx instead of the
+    lab's Status.jsx, to keep my Week 3 files.
+  - Kept: the order of placeOrders, then clearCart, then navigate, so the
+    cart is not lost if the save fails.
+  - Checked: that the Rules tab shows a future expiry date. My rule ends
+    on 3 Dec 2026, so I must extend it or lock it down in Week 7.
+  - Checked: the three feature rules (works after a refresh, works in
+    another browser after login, and a change in the Firebase console
+    shows up live).
+- One thing the AI got wrong and how I fixed it: The AI guessed names that
+  did not match the lab sheet. It called the CheckoutForm prop
+  initialName, but the lab uses defaultName, so the name field stayed
+  empty with no error. It also suggested a service file called
+  vendorService.js while the lab imports ../services/vendors.js. My first
+  VendorPage version also forgot the lab's vendorName line, which
+  placeOrders needs. I compared each file with the lab sheet, renamed the
+  prop and the import, and added the missing line. The AI also did not
+  notice that my new vendors.json had lost the keywords field and had no
+  available field for the third shop until I pasted the file.

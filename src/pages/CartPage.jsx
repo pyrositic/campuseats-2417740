@@ -1,25 +1,34 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import CheckoutForm from "../components/CheckoutForm.jsx";
 import { useCart } from "../hooks/useCart.js";
+import { useAuth } from "../hooks/useAuth.js";
+import { placeOrders } from "../services/orders.js";
 
 export default function CartPage() {
-  const { cart, total, changeQty, removeFromCart, placeOrder } = useCart(); //only call what function u want
-  const navigate = useNavigate(); //navigate is a function that allows you to programmatically navigate to a different route
+  const { cart, total, changeQty, removeFromCart, clearCart } = useCart();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const [error, setError] = useState("");
+
+  async function handlePlaceOrder(details) {
+    setError("");
+    try {
+      await placeOrders(user, cart, details); // TODO 4: save to Firestore first
+      clearCart(); // only after the save worked
+      navigate("/orders");
+    } catch (err) {
+      setError(`Could not place the order: ${err.message}`);
+    }
+  }
 
   if (cart.length === 0) {
     return (
       <p className="muted">
-        Your cart is empty.{" "}
-        <Link to="/">Pick something from a menu first.</Link> 
+        Your cart is empty. <Link to="/">Pick something from a menu first.</Link>
       </p>
-    ); //goes to homepage -> /
+    );
   }
-
-  //checkout form call this function when user submit
-  function handlePlaceOrder(details) {
-    placeOrder(details);
-    navigate("/orders");
-  } //go here when action is done. link to need user action, this one dont
 
   return (
     <div className="cart-layout">
@@ -32,19 +41,9 @@ export default function CartPage() {
                 <p className="muted">RM {line.item.price.toFixed(2)} each</p>
               </div>
               <div className="qty">
-                <button
-                  type="button"
-                  onClick={() => changeQty(line.item.id, -1)}
-                >
-                  −
-                </button>
+                <button type="button" onClick={() => changeQty(line.item.id, -1)}>−</button>
                 <span>{line.qty}</span>
-                <button
-                  type="button"
-                  onClick={() => changeQty(line.item.id, 1)}
-                >
-                  +
-                </button>
+                <button type="button" onClick={() => changeQty(line.item.id, 1)}>+</button>
               </div>
               <p className="line-total">
                 RM {(line.item.price * line.qty).toFixed(2)}
@@ -61,7 +60,14 @@ export default function CartPage() {
         </ul>
         <p className="cart-total">Total: RM {total.toFixed(2)}</p>
       </div>
-      <CheckoutForm onPlaceOrder={handlePlaceOrder} />
+
+      <div>
+        {error && <p className="field-error" role="alert">{error}</p>}
+        <CheckoutForm
+          onPlaceOrder={handlePlaceOrder}
+          defaultName={user?.displayName ?? ""}
+        />
+      </div>
     </div>
-  ); //onplaceorder is called handleplaceorder 
+  );
 }
