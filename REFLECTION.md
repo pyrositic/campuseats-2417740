@@ -37,3 +37,42 @@ Answer each question in 1–3 sentences, in your own words.
    Searching by keyword updated the url, but it does not work because it still display all the menu and not filter them. in
    src/hooks/useVendor.js, useVendor(vendorId) didnt accept word as 2nd parameter, did not pass it to subscribeToMenu and
    did not include it in useEffect which leads to it defaulted t o "". therefore, I updated it to accept the word, split subscribeToVendor and subscribeToMenu into separate hooks, pass it and and added [vendorId, word] to its dependency array.
+
+# Week 7
+
+1. Copy one rule from your firestore.rules (the order or the menu rule) and explain it line by line: who is allowed, and which
+condition stops everyone else
+
+   match /menu/{itemId} {
+   allow read: if true;
+   allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+   }
+
+   the first line (line 46) match every item inside vendors menu subcollection (price, status, keywords). the second line (line 47)
+   gives users access to read the menu without logging in. the allow write line checks; 1) if the user is admin 2) user signed in and
+   is the owner of the shop (it checks if ownerUid = user uid). if user is none of these roles (student or another vendor), it will
+   block the request.
+
+2. For users, vendors, menu and orders: who can read and who can write each one, according to your rules?
+
+   a. users
+      admin or the user themselves can read it. user can write their profile (names) but are not able to change the roles.
+      only admin are allowed to change the roles of the user
+
+   b. vendors
+      every user can read approved shops, however, unapproved shops can only be read by the admin and shop's owner. any user can
+      create vendor application and the shop's owner can update their own shop but only admin can update or delete
+
+   c. menu
+      every user can see or read the menu, however, only the shop's owner or admin can update or modify it
+
+   d. orders
+      student that ordered it, the shop owner, and admin can read it. the vendor can update the status of the order. the student 
+      can create order, cancel it, or update pickup time.
+
+3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
+   it only hides the UI, not the database. student can run updateDoc() from the console to modify it. the firestore.rules stops
+   this instances because it checks every request before allowing any read or write.
+
+
+
