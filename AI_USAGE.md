@@ -307,3 +307,32 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
   prop and the import, and added the missing line. The AI also did not
   notice that my new vendors.json had lost the keywords field and had no
   available field for the third shop until I pasted the file.
+
+## Week 7
+
+- Tool(s): Claude Sonnet 5.5 (Medium) for B1–B2; Gemini for B3–B7
+- What I asked for:
+  - **B1–B2 (Claude):**
+    - Finishing TODO 1 in `RoleRoute.jsx` (showing a message when the user's role is not in the allowed `roles` list).
+    - Adding the role-based links (`Dashboard`, `Admin`, `Sell food`) to `Header.jsx`, and fixing where I accidentally pasted `useAuth()` inside the JSX.
+    - Fixing the `"AuthProvider.jsx does not provide an export named AuthProvider"` error, and merging the lab's profile and role changes into `AuthProvider.jsx` (two listeners, `ensureUserProfile`, and `role` in the context value).
+    - Creating `src/services/users.js` (`ensureUserProfile` and `subscribeToProfile`) so each user gets a `users/{uid}` profile on first login.
+    - Merging the B2 changes into `services/vendors.js` (`where('approved', '==', true)` for TODO 2 and updating `seedDemoData`), and adding the new routes (`become-vendor`, `dashboard`, `admin`, and the admin-only `seed` route) in `App.jsx`.
+    - A plain-language explanation of what Firebase is and which of its services CampusEats uses.
+  - **B3–B7 (Gemini):**
+    - Cleaning up `MenuManager.jsx` after copy-pasting from the lab PDF, including adding `export default MenuManager` and decimal `step="0.01"` support on the price input.
+    - Debugging `src/services/orders.js`: fixing a duplicate `updateDoc` import error and adding `vendorOwnerUid` inside `placeOrders` so vendors can query incoming orders.
+    - Fixing consecutive Vite missing-export `SyntaxError`s in `src/services/vendors.js` (`applyAsVendor`, `subscribeToMyVendor`, `setVendorOpen`, `subscribeToPendingVendors`, `approveVendor`).
+    - Checking my Firestore database setup (`users`, `vendors`, `orders`) via screenshots to find why the home page could appear empty (`approved: true` was missing on `2417740-mamak-mia`).
+    - Step-by-step guidance for capturing the four M2 screenshots (`docs/m2/fig-1-3-vendor-dashboard.png`, `fig-2-1-playground-allowed.png`, `fig-2-2-playground-denied.png`, and `fig-3-2-feature-rule.png`), including how to use the Rules Playground "Build document" modal.
+    - B6 (matric digit 0): implementing the Week 7 step in `MenuManager.jsx` and `vendors.js` (`updateItemKeywords`) so vendors can add and edit lowercase menu `keywords` directly from their dashboard.
+    - Reviewing and refining my `REFLECTION.md` answers under Week 7 to match my own writing style and meet the 4–8 sentence requirement.
+- What I kept, changed or rejected, and why:
+  - Kept: the lab's two-listener `AuthProvider` so `role` is read from `users/{uid}` in Firestore rather than trusted from the browser, and kept my keyword-filtered `subscribeToMenu` in `vendors.js`.
+  - Changed: restored `export function AuthProvider` after pasting the snippet wiped out the component wrapper, moved `useAuth()` to the top of `Header.jsx` merged with the existing call, and imported my own default-export `Loading.jsx` in `RoleRoute.jsx` instead of `{ Loading }` from `Status.jsx`.
+  - Changed: wrapped `/seed` in an admin-only `RoleRoute` so I make my account `admin` in the console before re-seeding, and re-seeded so demo shops get `approved: true`.
+  - Kept: removing the duplicate `updateDoc` import in `orders.js`, passing `vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null` into `batch.set`, and adding `approved: true` to `2417740-mamak-mia` in Firestore so shops show up on the student home page.
+  - Changed: replaced Gemini's initial `setDoc` version of `applyAsVendor` with `addDoc(collection(db, 'vendors'), ...)` to match B2 in the lab sheet.
+  - Kept: `updateItemKeywords` and the per-item keyword input/save button in `MenuManager.jsx` for my Digit 0 personal feature (normalizing inputs to lowercase arrays), and rewrote Gemini's initial model `REFLECTION.md` answers in my own words.
+- One thing the AI got wrong and how I fixed it:
+  - Before seeing the lab sheet, both AIs guessed mismatched code: Claude wrote a custom `services/users.js` using `||` instead of `??`, left out the missing-name update branch, and added an extra `id` field in `subscribeToProfile`; Gemini wrote `subscribeMyVendor` instead of `subscribeToMyVendor`, omitted `setVendorOpen`, and suggested choosing a `number` type in the Rules Playground "Build document" modal (where Firestore's UI only lists `int64` and `double`). I compared the code against B1–B2 in the lab sheet to fix the exact function names and selected `double` for the price test in the Playground.
